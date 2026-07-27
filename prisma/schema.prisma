@@ -25,6 +25,8 @@ model User {
   role         Role     @default(PARTICIPANT)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  memberships TeamMember[]
 }
 
 enum HackathonStatus {
@@ -33,10 +35,38 @@ enum HackathonStatus {
 }
 
 model Hackathon {
-  id          String         @id @default(uuid())
+  id          String          @id @default(uuid())
   title       String
   description String
   status      HackathonStatus @default(OPEN)
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  teams Team[]
+}
+
+model Team {
+  id          String   @id @default(uuid())
+  name        String
+  hackathonId String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  hackathon Hackathon    @relation(fields: [hackathonId], references: [id])
+  members   TeamMember[]
+
+  @@unique([hackathonId, name])
+  @@index([hackathonId])
+}
+
+model TeamMember {
+  userId   String
+  teamId   String
+  joinedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  team Team @relation(fields: [teamId], references: [id])
+
+  @@id([userId, teamId])
+  @@index([teamId])
 }
