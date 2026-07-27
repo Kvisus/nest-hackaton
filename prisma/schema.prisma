@@ -4,8 +4,8 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
   moduleFormat = "cjs"
 }
 
@@ -25,4 +25,18 @@ model User {
   role         Role     @default(PARTICIPANT)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+enum HackakonStatus {
+  OPEN
+  CLOSED
+}
+
+model Hackaton {
+  id          String         @id @default(uuid())
+  title       String
+  description String
+  status      HackakonStatus @default(OPEN)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
 }
