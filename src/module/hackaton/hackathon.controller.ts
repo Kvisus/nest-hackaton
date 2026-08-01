@@ -14,11 +14,15 @@ import { Role } from 'src/generated/prisma/enums';
 import { HackathonService } from './hackathon.service';
 import { CreateHackathonDto } from './dto/create-hackathon.dto';
 import { Hackathon } from 'src/generated/prisma/client';
+import { TeamsService } from '../teams/teams.service';
 
 @Controller('hackaton')
 @UseGuards(AuthGuard('jwt'))
 export class HackathonController {
-  constructor(private readonly hackathonService: HackathonService) {}
+  constructor(
+    private readonly hackathonService: HackathonService,
+    private readonly teamsService: TeamsService,
+  ) {}
 
   @Post()
   @UseGuards(RolesGuard)
@@ -49,5 +53,10 @@ export class HackathonController {
   @Roles(Role.ORGANIZER)
   openHackaton(@Param('id') id: string) {
     return this.hackathonService.openHackathon(id);
+  }
+
+  @Get(':id/teams')
+  getTeamsByHackathonId(@Param('id') id: string) {
+    return this.teamsService.listTeams(id);
   }
 }

@@ -5,9 +5,10 @@ import { PrismaModule } from './prisma/prisma.module';
 import { UserModule } from './module/user/user.module';
 import { AuthModule } from './module/auth/auth.module';
 import { HackatonModule } from './module/hackaton/hackathon.module';
+import { TeamsModule } from './module/teams/teams.module';
 
 @Module({
-  imports: [PrismaModule, UserModule, AuthModule, HackatonModule],
+  imports: [PrismaModule, UserModule, AuthModule, HackatonModule, TeamsModule],
   controllers: [AppController],
   providers: [AppService],
 })
