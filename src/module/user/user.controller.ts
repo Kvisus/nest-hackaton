@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { UserService } from './user.service';
 import { CreateUserDto } from './dto/createUser.dto';
 import { AuthGuard } from '@nestjs/passport';
@@ -16,12 +17,14 @@ export class UserController {
   }
 
   @Get('me')
+  @ApiBearerAuth()
   @UseGuards(AuthGuard('jwt'))
   getMe(@Req() req: { user: { userId: string; email: string; role: string } }) {
     return this.userService.getMe(req.user.userId);
   }
 
   @Get('organizer-ping')
+  @ApiBearerAuth()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles(Role.ORGANIZER)
   organizerPing() {

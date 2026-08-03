@@ -8,6 +8,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { ProjectService } from './project.service';
 import { AuthGuard } from '@nestjs/passport';
 import { RolesGuard } from 'src/common/guards/roles.guard';
@@ -16,6 +17,7 @@ import { Role } from 'src/generated/prisma/enums';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
 
+@ApiBearerAuth()
 @Controller('teams/:teamId/project')
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}

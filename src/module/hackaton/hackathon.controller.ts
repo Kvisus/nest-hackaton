@@ -8,6 +8,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { Roles } from 'src/common/decorators/roles.decorator';
 import { RolesGuard } from 'src/common/guards/roles.guard';
 import { Role } from 'src/generated/prisma/enums';
@@ -16,6 +17,7 @@ import { CreateHackathonDto } from './dto/create-hackathon.dto';
 import { Hackathon } from 'src/generated/prisma/client';
 import { TeamsService } from '../teams/teams.service';
 
+@ApiBearerAuth()
 @Controller('hackaton')
 @UseGuards(AuthGuard('jwt'))
 export class HackathonController {
