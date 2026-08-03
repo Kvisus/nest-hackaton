@@ -52,8 +52,9 @@ model Team {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  hackathon Hackathon    @relation(fields: [hackathonId], references: [id])
+  hackathon Hackathon    @relation(fields: [hackathonId], references: [id], onDelete: Cascade)
   members   TeamMember[]
+  project   Project?
 
   @@unique([hackathonId, name])
   @@index([hackathonId])
@@ -65,8 +66,20 @@ model TeamMember {
   joinedAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id])
-  team Team @relation(fields: [teamId], references: [id])
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
 
   @@id([userId, teamId])
   @@index([teamId])
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  demoUrl     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  teamId String @unique
+  team   Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
 }
