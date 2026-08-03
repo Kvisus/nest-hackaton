@@ -14,11 +14,7 @@ import { Prisma } from 'src/generated/prisma/client';
 export class ProjectService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createProject(
-    userId: string,
-    teamId: string,
-    createProjectDto: CreateProjectDto,
-  ) {
+  private async assertCanWriteProject(userId: string, teamId: string) {
     const team = await this.prisma.team.findUnique({
       where: {
         id: teamId,
@@ -46,12 +42,14 @@ export class ProjectService {
     if (!member) {
       throw new ForbiddenException('You are not a member of this team');
     }
-    // const existing = await this.prisma.project.findUnique({
-    //   where: { teamId },
-    // });
+  }
 
-    // if (existing)
-    //   throw new ConflictException('Project already exists for this team');
+  async createProject(
+    userId: string,
+    teamId: string,
+    createProjectDto: CreateProjectDto,
+  ) {
+    await this.assertCanWriteProject(userId, teamId);
 
     try {
       const project = await this.prisma.project.create({
@@ -76,13 +74,33 @@ export class ProjectService {
     userId: string,
     teamId: string,
     updateProjectDto: UpdateProjectDto,
-  ) {}
+  ) {
+    await this.assertCanWriteProject(userId, teamId);
+
+    const existing = await this.prisma.project.findUnique({
+      where: { teamId },
+    });
+
+    if (!existing) {
+      throw new NotFoundException('Project not found');
+    }
+
+    const project = await this.prisma.project.update({
+      where: { teamId },
+      data: updateProjectDto,
+    });
+    return project;
+  }
 
   async getProject(teamId: string) {
-    return await this.prisma.project.findUnique({
+    const project = await this.prisma.project.findUnique({
       where: {
         teamId,
       },
     });
+    if (!project) {
+      throw new NotFoundException('Project not found');
+    }
+    return project;
   }
 }
