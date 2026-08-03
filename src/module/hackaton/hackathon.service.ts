@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateHackathonDto } from './dto/create-hackathon.dto';
-import { Hackathon } from 'src/generated/prisma/client';
+import { Hackathon, HackathonStatus } from 'src/generated/prisma/client';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 
 @Injectable()
@@ -38,7 +38,7 @@ export class HackathonService {
     try {
       const hackathon = await this.prisma.hackathon.update({
         where: { id },
-        data: { status: 'CLOSED' },
+        data: { status: HackathonStatus.CLOSED },
       });
       return hackathon;
     } catch (error) {
@@ -56,7 +56,7 @@ export class HackathonService {
     try {
       const hackathon = await this.prisma.hackathon.update({
         where: { id },
-        data: { status: 'OPEN' },
+        data: { status: HackathonStatus.OPEN },
       });
       return hackathon;
     } catch (error) {

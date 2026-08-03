@@ -7,6 +7,7 @@ import {
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateTeamDto } from './dto/create-team.dto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
+import { HackathonStatus } from 'src/generated/prisma/enums';
 
 @Injectable()
 export class TeamsService {
@@ -23,7 +24,7 @@ export class TeamsService {
       throw new NotFoundException('Hackathon not found');
     }
 
-    if (hackathon.status !== 'OPEN') {
+    if (hackathon.status !== HackathonStatus.OPEN) {
       throw new ConflictException('Hackathon is not open');
     }
 
@@ -88,7 +89,7 @@ export class TeamsService {
       throw new NotFoundException('Team not found');
     }
 
-    if (team.hackathon.status !== 'OPEN') {
+    if (team.hackathon.status !== HackathonStatus.OPEN) {
       throw new ConflictException('Hackathon is not open');
     }
 
@@ -132,7 +133,7 @@ export class TeamsService {
       throw new NotFoundException('Team not found');
     }
 
-    if (team.hackathon.status !== 'OPEN') {
+    if (team.hackathon.status !== HackathonStatus.OPEN) {
       throw new ConflictException('Hackathon is not open');
     }
 

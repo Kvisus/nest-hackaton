@@ -8,7 +8,7 @@ import {
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
-import { Prisma } from 'src/generated/prisma/client';
+import { HackathonStatus, Prisma } from 'src/generated/prisma/client';
 
 @Injectable()
 export class ProjectService {
@@ -28,7 +28,7 @@ export class ProjectService {
       throw new NotFoundException('Team not found');
     }
 
-    if (team.hackathon.status !== 'OPEN') {
+    if (team.hackathon.status !== HackathonStatus.OPEN) {
       throw new ConflictException('Hackathon is not open');
     }
 
